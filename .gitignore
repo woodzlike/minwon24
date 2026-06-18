@@ -1,0 +1,10 @@
+node_modules/
+output_xml/*
+!output_xml/.gitkeep
+ref_screenshot/
+.shrimp/
+.env
+.env.local
+.env*.local
+.DS_Store
+.vercel

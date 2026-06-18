@@ -1,0 +1,1523 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>복지로 — 한부모가족지원 신청</title>
+  <link rel="stylesheet" href="assets/css/common.css">
+  <!-- jQuery 3.7.1 -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <!-- Moment.js 2.24.0 -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.24.0/moment.min.js"></script>
+</head>
+<body>
+
+<!-- ===== 헤더 ===== -->
+<header id="site-header">
+  <!-- 유틸 바 (최상단 소형) -->
+  <div class="header-util-bar">
+    <div class="inner">
+      <span></span>
+      <div class="util-links">
+        <a href="#">복지지갑</a>
+        <a href="#">맞춤형급여안내</a>
+        <span class="util-font-ctrl"><button type="button">A+</button><button type="button">A</button></span>
+        <a href="#" class="btn-login">로그인</a>
+      </div>
+    </div>
+  </div>
+  <!-- GNB 행 -->
+  <div class="header-gnb-bar">
+    <div class="inner">
+      <a href="#" class="logo" onclick="goToStep('001');return false;">
+        <img src="assets/images/logo.svg" alt="복지로" onerror="this.outerHTML='<span class=&quot;logo-text&quot;>복지로</span>'">
+      </a>
+      <nav class="gnb" role="navigation">
+        <ul>
+          <li><a href="#">복지서비스</a></li>
+          <li class="active"><a href="#">서비스 신청</a></li>
+          <li><a href="#">복지지도</a></li>
+          <li><a href="#">복지위기알림</a></li>
+          <li><a href="#">복지신고</a></li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+  <!-- 브레드크럼 -->
+  <div class="header-breadcrumb">
+    <div class="inner">
+      <ol id="breadcrumb" class="breadcrumb">
+        <li>서비스 신청</li>
+        <li>복지서비스신청</li>
+        <li>복지서비스 신청서 작성</li>
+        <li class="current" id="breadcrumb-current">한부모가족지원</li>
+      </ol>
+    </div>
+  </div>
+</header>
+
+<!-- ===== 4-Step 진행바 ===== -->
+<div id="step-progress" class="step-progress-wrap" style="display:none;">
+  <div class="inner">
+    <ul class="step-list">
+      <li class="step-item" data-step="1">
+        <span class="step-num">1Step</span>
+        <span class="step-label">신청인/대상자확인</span>
+      </li>
+      <li class="step-item" data-step="2">
+        <span class="step-num">2Step</span>
+        <span class="step-label">신청서작성</span>
+      </li>
+      <li class="step-item" data-step="3">
+        <span class="step-num">3Step</span>
+        <span class="step-label">구비서류제출/정보</span>
+      </li>
+      <li class="step-item" data-step="4">
+        <span class="step-num">4Step</span>
+        <span class="step-label">신청완료</span>
+      </li>
+    </ul>
+  </div>
+</div>
+
+<!-- ===== 본문 ===== -->
+<main id="app-content">
+
+  <!-- ===== STEP 001: 복지급여 신청 진입 ===== -->
+  <section id="step-001" class="step-section" style="display:none;">
+    <div class="inner">
+
+      <div class="page-title-wrap">
+        <h2 class="page-title">복지급여 신청</h2>
+        <button type="button" class="btn-bookmark" title="즐겨찾기">☆</button>
+      </div>
+
+      <!-- 신청인 요약 -->
+      <div class="applicant-summary">
+        <span class="applicant-label">신청인</span>
+        <span class="applicant-name" data-bind="applicantName">---</span>
+      </div>
+
+      <!-- 유의사항 아코디언 -->
+      <div class="accordion-item" style="margin-bottom:20px;">
+        <div class="accordion-header">유의사항</div>
+        <div class="accordion-body">
+          <ul class="notice-list">
+            <li>한 번 신청한 및 기재 정보를 올바르게 입력하시기 바랍니다 (신청 자격 미충족 시 변경 지원합니다.)</li>
+            <li>서비스 신청 전 준비해야 할 서류가 있으신지 확인하세요.</li>
+            <li>서비스 신청 후 담당자가 제출한 내용을 처리합니다. 처리 완료 후 담당자에서 연락이 옵니다.</li>
+            <li><a href="#" class="text-primary" onclick="return false;">서비스 신청 후 다음단계</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 서비스 선택 그리드 -->
+      <div class="service-select-wrap">
+        <div class="service-select-header">
+          <span class="svc-header-badge">신청</span>
+          <span class="svc-header-title">복지급여에 포함되는 서비스를 선택하세요.</span>
+        </div>
+
+        <!-- 한부모가족 -->
+        <div class="svc-category-row">
+          <div class="svc-category-label">한부모<br>가족</div>
+          <div class="svc-card-area">
+            <label class="svc-item selected">
+              <span class="svc-item-badge badge-new">신규</span>
+              <span class="svc-item-name">한부모가족지원</span>
+              <input type="checkbox" class="svc-chk" data-code="SINGLE_PARENT" checked>
+              <span class="svc-item-chk-label">선정</span>
+            </label>
+            <label class="svc-item">
+              <span class="svc-item-name">자활급여지원</span>
+              <input type="checkbox" class="svc-chk" data-code="SELF_RELIANCE">
+              <span class="svc-item-chk-label">선정</span>
+            </label>
+            <label class="svc-item">
+              <span class="svc-item-name">장애인보조기기교부</span>
+              <input type="checkbox" class="svc-chk" data-code="DISABILITY_AID">
+              <span class="svc-item-chk-label">선정</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- 노인 -->
+        <div class="svc-category-row">
+          <div class="svc-category-label">노인</div>
+          <div class="svc-card-area">
+            <label class="svc-item">
+              <span class="svc-item-name">기초연금</span>
+              <input type="checkbox" class="svc-chk" data-code="BASIC_PENSION">
+              <span class="svc-item-chk-label">선정</span>
+            </label>
+            <label class="svc-item">
+              <span class="svc-item-name">노인 맞춤 돌봄서비스</span>
+              <input type="checkbox" class="svc-chk" data-code="ELDER_CARE">
+              <span class="svc-item-chk-label">선정</span>
+            </label>
+            <label class="svc-item">
+              <span class="svc-item-name">---</span>
+              <input type="checkbox" class="svc-chk" data-code="ELDER_ETC">
+              <span class="svc-item-chk-label">선정</span>
+            </label>
+            <label class="svc-item">
+              <span class="svc-item-name">---</span>
+              <input type="checkbox" class="svc-chk" data-code="ELDER_ETC2">
+              <span class="svc-item-chk-label">선정</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- 장애인 -->
+        <div class="svc-category-row">
+          <div class="svc-category-label">장애인</div>
+          <div class="svc-card-area">
+            <label class="svc-item">
+              <span class="svc-item-name">장애인 활동지원</span>
+              <input type="checkbox" class="svc-chk" data-code="DISABLED_ACTIVITY">
+              <span class="svc-item-chk-label">선정</span>
+            </label>
+            <label class="svc-item">
+              <span class="svc-item-name">장애아동 가족지원</span>
+              <input type="checkbox" class="svc-chk" data-code="DISABLED_CHILD">
+              <span class="svc-item-chk-label">선정</span>
+            </label>
+            <label class="svc-item">
+              <span class="svc-item-name">발달재활서비스</span>
+              <input type="checkbox" class="svc-chk" data-code="REHAB">
+              <span class="svc-item-chk-label">선정</span>
+            </label>
+            <label class="svc-item">
+              <span class="svc-item-name">---</span>
+              <input type="checkbox" class="svc-chk" data-code="DISABLED_ETC">
+              <span class="svc-item-chk-label">선정</span>
+            </label>
+            <label class="svc-item">
+              <span class="svc-item-name">---</span>
+              <input type="checkbox" class="svc-chk" data-code="DISABLED_ETC2">
+              <span class="svc-item-chk-label">선정</span>
+            </label>
+            <label class="svc-item">
+              <span class="svc-item-name">---</span>
+              <input type="checkbox" class="svc-chk" data-code="DISABLED_ETC3">
+              <span class="svc-item-chk-label">선정</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- 임산부/영유아 -->
+        <div class="svc-category-row">
+          <div class="svc-category-label">임산부/<br>영유아</div>
+          <div class="svc-card-area">
+            <label class="svc-item">
+              <span class="svc-item-name">산모·신생아 건강관리 지원</span>
+              <input type="checkbox" class="svc-chk" data-code="MATERNITY">
+              <span class="svc-item-chk-label">선정</span>
+            </label>
+            <label class="svc-item">
+              <span class="svc-item-name">가정양육수당</span>
+              <input type="checkbox" class="svc-chk" data-code="HOME_CARE">
+              <span class="svc-item-chk-label">선정</span>
+            </label>
+            <label class="svc-item">
+              <span class="svc-item-name">---</span>
+              <input type="checkbox" class="svc-chk" data-code="INFANT_ETC">
+              <span class="svc-item-chk-label">선정</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- 사회복지 -->
+        <div class="svc-category-row">
+          <div class="svc-category-label">사회<br>복지</div>
+          <div class="svc-card-area">
+            <label class="svc-item">
+              <span class="svc-item-name">긴급복지지원</span>
+              <input type="checkbox" class="svc-chk" data-code="EMERGENCY">
+              <span class="svc-item-chk-label">선정</span>
+            </label>
+            <label class="svc-item">
+              <span class="svc-item-name">의료급여</span>
+              <input type="checkbox" class="svc-chk" data-code="MEDICAL">
+              <span class="svc-item-chk-label">선정</span>
+            </label>
+            <label class="svc-item">
+              <span class="svc-item-name">교육급여</span>
+              <input type="checkbox" class="svc-chk" data-code="EDUCATION">
+              <span class="svc-item-chk-label">선정</span>
+            </label>
+            <label class="svc-item">
+              <span class="svc-item-name">주거급여</span>
+              <input type="checkbox" class="svc-chk" data-code="HOUSING">
+              <span class="svc-item-chk-label">선정</span>
+            </label>
+            <label class="svc-item">
+              <span class="svc-item-name">생계급여</span>
+              <input type="checkbox" class="svc-chk" data-code="LIVING">
+              <span class="svc-item-chk-label">선정</span>
+            </label>
+            <label class="svc-item">
+              <span class="svc-item-name">---</span>
+              <input type="checkbox" class="svc-chk" data-code="SOCIAL_ETC">
+              <span class="svc-item-chk-label">선정</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- 기타 -->
+        <div class="svc-category-row">
+          <div class="svc-category-label">기타</div>
+          <div class="svc-card-area">
+            <label class="svc-item">
+              <span class="svc-item-name">---</span>
+              <input type="checkbox" class="svc-chk" data-code="ETC1">
+              <span class="svc-item-chk-label">선정</span>
+            </label>
+            <label class="svc-item">
+              <span class="svc-item-name">---</span>
+              <input type="checkbox" class="svc-chk" data-code="ETC2">
+              <span class="svc-item-chk-label">선정</span>
+            </label>
+            <label class="svc-item">
+              <span class="svc-item-name">---</span>
+              <input type="checkbox" class="svc-chk" data-code="ETC3">
+              <span class="svc-item-chk-label">선정</span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- 하단 버튼 -->
+      <div class="btn-group">
+        <button type="button" class="btn btn-secondary btn-lg" id="btnPreview">화면 미리보기</button>
+        <button type="button" class="btn btn-primary btn-lg" id="btnStart">저장 후 다음단계</button>
+      </div>
+
+    </div><!-- /inner -->
+
+    <!-- 우측 플로팅 버튼 -->
+    <div class="side-float-btns">
+      <button type="button" title="관심서비스">❤</button>
+      <button type="button" title="인쇄">🖨</button>
+      <button type="button" title="TOP" onclick="window.scrollTo(0,0)">▲</button>
+    </div>
+  </section>
+
+  <!-- ===== STEP 004: 개인정보활용안내 ===== -->
+  <section id="step-004" class="step-section" style="display:none;">
+    <div class="inner">
+
+      <h2 class="page-title">개인정보활용안내</h2>
+      <p class="page-desc">서비스 신청을 위한 개인정보 수집 및 활용에 동의하여 주시기 바랍니다.</p>
+
+      <!-- 동의 섹션 2×2 그리드 -->
+      <div class="consent-grid">
+
+        <!-- 1. 고유식별정보 [필수] -->
+        <div class="consent-section" data-consent-id="unique_id" data-required="true">
+          <div class="consent-section-header">
+            <span class="consent-badge badge-required">필수</span>
+            <span class="consent-section-title">고유식별정보의 수집 및 이용에 관한 내용</span>
+          </div>
+          <div class="consent-section-body">
+            <p class="consent-text">
+              복지로 서비스 신청을 위하여 [개인정보보호법] ---에 따라 고유식별정보를 수집·이용합니다.
+            </p>
+            <table class="consent-table">
+              <thead><tr><th>수집·이용 목적</th><th>항목</th><th>보유·이용 기간</th></tr></thead>
+              <tbody>
+                <tr>
+                  <td>서비스 신청 본인 확인</td>
+                  <td>주민등록번호, 외국인등록번호</td>
+                  <td>---</td>
+                </tr>
+              </tbody>
+            </table>
+            <p class="consent-notice">※ 수집하는 항목 중 고유식별정보(주민등록번호, 외국인등록번호)는 <strong>고유식별정보(주민등록번호, 외국인등록번호)</strong>를 처리합니다.</p>
+            <p class="consent-notice">1. 수집 항목 목록</p>
+            <p class="consent-notice">2. 위와 같이 <strong>고유식별정보(주민등록번호, 외국인등록번호)</strong>를 수집·이용합니다.</p>
+            <p class="consent-notice">3. 보유기간 동안 <strong>최종 소멸표기가 있는</strong></p>
+          </div>
+          <div class="consent-check-row">
+            <label class="chk-label consent-chk-label">
+              <input type="checkbox" class="consent-chk" data-consent="unique_id"> 확인
+            </label>
+          </div>
+        </div>
+
+        <!-- 2. 민감정보 [필수] -->
+        <div class="consent-section" data-consent-id="sensitive" data-required="true">
+          <div class="consent-section-header">
+            <span class="consent-badge badge-required">필수</span>
+            <span class="consent-section-title">민감정보 수집·이용에 관한 내용</span>
+          </div>
+          <div class="consent-section-body">
+            <p class="consent-text">
+              복지로 서비스 신청을 위하여 [개인정보보호법] ---에 따라 민감정보를 수집·이용합니다.
+            </p>
+            <table class="consent-table">
+              <thead><tr><th>수집·이용 목적</th><th>항목</th><th>보유·이용 기간</th></tr></thead>
+              <tbody>
+                <tr>
+                  <td>서비스 자격 확인</td>
+                  <td>장애 정도, 건강 상태 등</td>
+                  <td>---</td>
+                </tr>
+              </tbody>
+            </table>
+            <p class="consent-notice">※ 귀하는 민감정보 수집·이용에 동의를 거부할 권리가 있습니다.</p>
+            <p class="consent-notice">다만, 동의를 거부할 경우 서비스 신청이 제한될 수 있습니다.</p>
+          </div>
+          <div class="consent-check-row">
+            <label class="chk-label consent-chk-label">
+              <input type="checkbox" class="consent-chk" data-consent="sensitive"> 확인
+            </label>
+          </div>
+        </div>
+
+        <!-- 3. 개인정보 수집·이용 [필수] -->
+        <div class="consent-section" data-consent-id="personal" data-required="true">
+          <div class="consent-section-header">
+            <span class="consent-badge badge-required">필수</span>
+            <span class="consent-section-title">개인정보 수집·이용에 관한 내용</span>
+          </div>
+          <div class="consent-section-body">
+            <p class="consent-text">
+              복지로 서비스 신청을 위하여 아래와 같이 개인정보를 수집·이용합니다.
+            </p>
+            <table class="consent-table">
+              <thead><tr><th>수집·이용 목적</th><th>항목</th><th>보유·이용 기간</th></tr></thead>
+              <tbody>
+                <tr>
+                  <td>서비스 신청 및 처리</td>
+                  <td>성명, 생년월일, 연락처, 주소, 가구원 정보</td>
+                  <td>---</td>
+                </tr>
+              </tbody>
+            </table>
+            <p class="consent-notice">※ 고유식별정보(주민등록번호, 외국인등록번호)는 별도 동의 항목으로 처리합니다.</p>
+            <p class="consent-notice">귀하는 동의를 거부할 권리가 있으며, 동의 거부 시 서비스 이용이 제한됩니다.</p>
+          </div>
+          <div class="consent-check-row">
+            <label class="chk-label consent-chk-label">
+              <input type="checkbox" class="consent-chk" data-consent="personal"> 확인
+            </label>
+          </div>
+        </div>
+
+        <!-- 4. 제3자 제공 [선택] -->
+        <div class="consent-section" data-consent-id="third_party" data-required="false">
+          <div class="consent-section-header">
+            <span class="consent-badge badge-optional">선택</span>
+            <span class="consent-section-title">제3자에게 서비스 정보 제공에 대한 내용</span>
+          </div>
+          <div class="consent-section-body">
+            <p class="consent-text">
+              서비스 연계 및 안내를 위하여 아래와 같이 개인정보를 제3자에게 제공합니다.
+            </p>
+            <table class="consent-table">
+              <thead><tr><th>제공받는 자</th><th>제공 항목</th><th>제공 목적</th><th>보유 기간</th></tr></thead>
+              <tbody>
+                <tr>
+                  <td>---</td>
+                  <td>성명, 연락처, 서비스 신청 내역</td>
+                  <td>복지서비스 안내 및 연계</td>
+                  <td>---</td>
+                </tr>
+              </tbody>
+            </table>
+            <p class="consent-notice">※ 귀하는 제3자 제공 동의를 거부할 권리가 있습니다. 동의 거부 시에도 기본 서비스 이용이 가능합니다.</p>
+          </div>
+          <div class="consent-check-row">
+            <label class="chk-label consent-chk-label">
+              <input type="checkbox" class="consent-chk" data-consent="third_party"> 확인
+            </label>
+          </div>
+        </div>
+
+      </div><!-- /consent-grid -->
+
+      <!-- 전체 동의 -->
+      <div class="consent-all-row">
+        <label class="chk-label" style="font-size:14px;font-weight:600;">
+          <input type="checkbox" id="consentAll"> 개인정보 활용에 관한 전체 동의
+        </label>
+      </div>
+
+      <!-- 하단 버튼 -->
+      <div class="btn-group">
+        <button type="button" class="btn btn-secondary btn-lg" id="btnStep004Prev">이전</button>
+        <button type="button" class="btn btn-primary btn-lg" id="btnStep004Next">다음</button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===== STEP 005: 신청 전 유의사항 ===== -->
+  <section id="step-005" class="step-section" style="display:none;">
+    <div class="inner">
+
+      <h2 class="page-title">신청 전 유의사항</h2>
+      <p class="page-desc">다음의 유의사항을 확인 후 복지서비스 신청이 올바르게 진행될 수 있도록 해 주시기 바랍니다.</p>
+
+      <div class="notice-label">한부모가족지원</div>
+
+      <!-- 탭 컨테이너 -->
+      <div id="tab-005">
+        <div class="tab-nav">
+          <button class="tab-btn" data-tab="tab005-1">서비스 대상</button>
+          <button class="tab-btn" data-tab="tab005-2">서비스 이용 및 신청방법</button>
+          <button class="tab-btn" data-tab="tab005-3">온라인 신청서 작성 전 주의사항</button>
+        </div>
+
+        <!-- 탭1: 서비스 대상 -->
+        <div id="tab005-1" class="tab-panel">
+          <div class="tab-content-wrap">
+            <p class="tab-section-head">■ 한부모가족 지원 서비스</p>
+            <p>신청일: ---</p>
+            <p>지원 내용: 저소득 한부모가족 및 청소년한부모에 대한 급여를 지원합니다.</p>
+
+            <p class="tab-section-head mt-16">1. 지원대상</p>
+            <ul class="info-list">
+              <li>다음 각 목 어느 하나에 해당하는 한부모가족으로서 가구원 기준 ---에 해당하는 가구</li>
+              <li>모자가족 또는 부자가족(18세 미만의 자녀를 양육하는 모 또는 부)</li>
+              <li>조손가족(65세 이상의 조부 또는 조모와 18세 미만의 손자녀가 생계 및 주거를 같이 하는 가족)</li>
+              <li>청소년한부모(24세 이하의 모 또는 부)</li>
+            </ul>
+
+            <p class="tab-section-head mt-16">2. 지원내용</p>
+            <ul class="info-list">
+              <li>아동양육비: 자녀 1인당 월 ---원</li>
+              <li>추가아동양육비: 조손 및 청소년한부모가족 자녀 1인당 월 ---원</li>
+              <li>아동교육지원비(학용품비): 중·고등학교에 재학 중인 자녀 1인당 연 ---원</li>
+              <li>생활보조금: 한부모가족 복지시설 입소자 가구당 월 ---원</li>
+              <li>청소년한부모: 자립지원촉진수당, 검정고시 학습비, 고교생 교육비 지원</li>
+            </ul>
+
+            <p class="tab-section-head mt-16">3. 지원대상자 선정 주기</p>
+            <ul class="info-list">
+              <li>---에 따라 지원 대상자를 선정하며, 선정 결과는 담당 공무원이 통보합니다.</li>
+              <li>* 선정에 대해 이의가 있는 경우 처분이 있음을 안 날부터 90일 이내에 이의신청 가능합니다.</li>
+            </ul>
+          </div>
+          <div class="tab-btn-wrap">
+            <button type="button" class="btn btn-primary btn-lg btn-tab-confirm">확인</button>
+          </div>
+        </div>
+
+        <!-- 탭2: 서비스 이용 및 신청방법 -->
+        <div id="tab005-2" class="tab-panel">
+          <div class="tab-content-wrap">
+            <p class="tab-section-head">■ 한부모가족 지원 서비스</p>
+
+            <p class="tab-section-head mt-16">1. 신청방법</p>
+            <ul class="info-list">
+              <li>인터넷(복지로): 복지로 홈페이지(www.bokjiro.go.kr)에서 온라인 신청</li>
+              <li>방문: 읍·면·동 주민센터에 직접 방문하여 신청</li>
+            </ul>
+
+            <p class="tab-section-head mt-16">2. 신청절차</p>
+            <ul class="info-list">
+              <li>복지로 홈페이지(인터넷): 서비스 신청 → 서비스 선택 → 신청서 작성 → 서비스 신청 완료</li>
+              <li>읍·면·동 주민센터: 신청서 작성 → 복지대상자 결정(시장·군수·구청장)</li>
+            </ul>
+
+            <p class="tab-section-head mt-16">3. 신청기간</p>
+            <ul class="info-list">
+              <li>수시 신청 가능(연중 상시)</li>
+            </ul>
+
+            <p class="tab-section-head mt-16">4. 서비스 신청 시 제출서류</p>
+            <ul class="info-list">
+              <li>신청서: 사회복지서비스 및 급여 제공 신청서(복지로에서 자동 생성)</li>
+              <li>소득·재산 확인서류, 가족관계증명서, 건강보험료 납부확인서 등</li>
+              <li>* 구비서류 목록은 담당 공무원 안내에 따릅니다.</li>
+            </ul>
+
+            <p class="tab-section-head mt-16">5. 관련사이트</p>
+            <ul class="info-list">
+              <li>한부모가족지원 포털: http://www.mogef.go.kr/singleparen/main.do (보건복지부)</li>
+            </ul>
+
+            <p class="tab-section-head mt-16">6. 문의처</p>
+            <ul class="info-list">
+              <li>보건복지콜센터 (국번없이) 129</li>
+              <li>복지로 고객센터 (국번없이) 129</li>
+              <li>읍·면·동 주민센터(가까운 주민센터)</li>
+              <li>시·군·구청 사회복지담당부서</li>
+              <li>시·도·여성가족부 한부모지원담당자</li>
+            </ul>
+          </div>
+          <div class="tab-btn-wrap">
+            <button type="button" class="btn btn-primary btn-lg btn-tab-confirm">확인</button>
+          </div>
+        </div>
+
+        <!-- 탭3: 온라인 신청서 작성 전 주의사항 -->
+        <div id="tab005-3" class="tab-panel">
+          <div class="tab-content-wrap">
+            <p class="tab-section-head">■ 한부모가족 지원 서비스</p>
+
+            <p class="tab-section-head mt-16">1. 한부모가족지원 내용</p>
+            <ul class="info-list">
+              <li>아동양육비, 교육비, 생활보조금 등 한부모가족지원 급여를 신청하실 수 있습니다.</li>
+              <li>서비스 선택 시 신청 가능한 급여를 모두 선택하시기 바랍니다.</li>
+              <li>* 선택한 서비스에 따라 신청서 내용이 달라질 수 있습니다.</li>
+            </ul>
+
+            <p class="tab-section-head mt-16">2. 이의신청</p>
+            <ul class="info-list">
+              <li>서비스 신청 결과에 이의가 있는 경우 처분이 있음을 안 날부터 90일 이내에 이의신청 가능합니다.</li>
+              <li>이의신청은 읍·면·동 주민센터 또는 시·군·구청을 통해 신청하실 수 있습니다.</li>
+            </ul>
+
+            <p class="tab-section-head mt-16">3. 유사수혜 확인</p>
+            <ul class="info-list">
+              <li>이미 유사한 서비스를 받고 계신 경우 중복 지원이 제한될 수 있습니다.</li>
+              <li>* 기타 부정수급에 대한 법적 제재를 받을 수 있으므로 정확하게 신청해 주시기 바랍니다.</li>
+            </ul>
+
+            <p class="tab-section-head mt-16">4. 개인정보 처리</p>
+            <ul class="info-list">
+              <li>입력하신 개인정보는 서비스 심사·지원을 위해서만 활용되며, 관련 법령에 따라 보호됩니다.</li>
+              <li>자세한 사항은 복지로 개인정보처리방침을 확인하시기 바랍니다.</li>
+            </ul>
+          </div>
+          <div class="tab-btn-wrap">
+            <button type="button" class="btn btn-primary btn-lg btn-tab-confirm">확인</button>
+          </div>
+        </div>
+
+      </div><!-- /tab-005 -->
+
+    </div>
+  </section>
+
+  <!-- ===== STEP 006: 기본정보입력 1Step ===== -->
+  <section id="step-006" class="step-section" style="display:none;">
+    <div class="inner">
+
+      <h2 class="page-title">복지서비스신청 기본정보입력</h2>
+      <div class="notice-label">한부모가족지원</div>
+
+      <!-- 탭 컨테이너 -->
+      <div id="tab-006">
+        <div class="tab-nav">
+          <button class="tab-btn" data-tab="tab006-1">신청인/가구정보</button>
+          <button class="tab-btn" data-tab="tab006-2">서비스선택/대상자확인</button>
+        </div>
+
+        <!-- 탭1: 신청인/가구정보 -->
+        <div id="tab006-1" class="tab-panel">
+
+          <!-- 온라인 신청 유의사항 -->
+          <div class="accordion-item mb-16">
+            <div class="accordion-header">온라인 신청 유의사항</div>
+            <div class="accordion-body">
+              <ul class="notice-list">
+                <li>한 번 입력한 정보는 올바르게 확인 후 입력하시기 바랍니다. (신청 자격 미충족 시 서비스 신청이 반려될 수 있습니다.)</li>
+                <li>주민등록번호는 본인 확인에 사용되며, 입력 후 수정이 불가합니다.</li>
+                <li>가구원 정보는 주민등록상 동일 세대원을 기준으로 입력하시기 바랍니다.</li>
+                <li>가구원 정보 미입력 시 서비스 신청이 제한될 수 있습니다.</li>
+                <li>* ---에 따른 정보 입력 오류 시 책임은 신청인에게 있습니다.</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- 신청인 섹션 -->
+          <div class="form-section">
+            <div class="form-section-header">
+              <h3 class="form-section-title">신청인</h3>
+              <span class="required-notice">* 필수 항목입니다.</span>
+              <button type="button" class="btn btn-outline btn-sm" id="btnViewOutside">가구원 밖보기</button>
+            </div>
+            <table class="form-table">
+              <colgroup>
+                <col style="width:110px"><col><col style="width:110px"><col>
+              </colgroup>
+              <tbody>
+                <tr>
+                  <th><label for="applicantName" class="lbl-required">이름</label></th>
+                  <td>
+                    <input type="text" id="applicantName" class="form-input w-160" placeholder="성명 입력" maxlength="20">
+                  </td>
+                  <th><label class="lbl-required">주민등록번호</label></th>
+                  <td>
+                    <input type="text" id="applicantRrn1" class="form-input w-90" placeholder="앞 6자리" maxlength="6">
+                    <span class="inp-dash">-</span>
+                    <input type="password" id="applicantRrn2" class="form-input w-90" placeholder="뒤 7자리" maxlength="7">
+                    <button type="button" class="btn btn-outline btn-sm" id="btnVerifyRrn">확인</button>
+                  </td>
+                </tr>
+                <tr>
+                  <th><label class="lbl-required">출생</label></th>
+                  <td>
+                    <select class="form-select w-80" id="birthYear"><option value="">연도</option></select>
+                    <select class="form-select w-60" id="birthMonth"><option value="">월</option></select>
+                    <select class="form-select w-60" id="birthDay"><option value="">일</option></select>
+                  </td>
+                  <th><label class="lbl-required">성별</label></th>
+                  <td>
+                    <select class="form-select w-100" id="applicantGender">
+                      <option value="">선택</option>
+                      <option value="M">남</option>
+                      <option value="F">여</option>
+                    </select>
+                  </td>
+                </tr>
+                <tr>
+                  <th><label>출생국</label></th>
+                  <td>
+                    <select class="form-select" id="applicantNationBirth">
+                      <option value="">선택</option>
+                      <option value="KR" selected>대한민국</option>
+                      <option value="ETC">기타</option>
+                    </select>
+                  </td>
+                  <th><label>국적</label></th>
+                  <td>
+                    <select class="form-select" id="applicantNation">
+                      <option value="">선택</option>
+                      <option value="KR" selected>대한민국</option>
+                      <option value="ETC">기타</option>
+                    </select>
+                  </td>
+                </tr>
+                <tr>
+                  <th><label class="lbl-required">전화번호</label></th>
+                  <td colspan="3">
+                    <select class="form-select w-130" id="phoneType">
+                      <option value="mobile">휴대전화 mail</option>
+                      <option value="home">자택</option>
+                      <option value="work">직장</option>
+                    </select>
+                    <input type="text" class="form-input w-160" id="phoneNumber" placeholder="- 없이 입력" maxlength="11">
+                    <span class="field-note">+ 문자메세지(SMS)</span>
+                  </td>
+                </tr>
+                <tr>
+                  <th><label>이메일</label></th>
+                  <td colspan="3">
+                    <input type="text" class="form-input w-120" id="emailId" placeholder="아이디">
+                    <span class="at-sign">@</span>
+                    <input type="text" class="form-input w-130" id="emailDomain" placeholder="도메인">
+                    <select class="form-select w-130" id="emailDomainSelect">
+                      <option value="">직접입력</option>
+                      <option value="gmail.com">gmail.com</option>
+                      <option value="naver.com">naver.com</option>
+                      <option value="daum.net">daum.net</option>
+                      <option value="kakao.com">kakao.com</option>
+                    </select>
+                    <span class="field-note">+ 문자메세지(SMS)</span>
+                  </td>
+                </tr>
+                <tr>
+                  <th><label class="lbl-required">주소</label></th>
+                  <td colspan="3">
+                    <div class="addr-row">
+                      <input type="text" class="form-input w-100" id="applicantZipcode" placeholder="우편번호" readonly>
+                      <button type="button" class="btn btn-outline btn-sm" id="btnAddrSearch">주소 검색</button>
+                    </div>
+                    <div class="addr-row mt-4">
+                      <input type="text" class="form-input w-full" id="applicantAddr1" placeholder="시군구 주소" readonly>
+                    </div>
+                    <div class="addr-row mt-4">
+                      <input type="text" class="form-input w-full" id="applicantAddr2" placeholder="서비스받을 주소 입력 후 주소 직접입력">
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- 가구원 섹션 -->
+          <div class="form-section">
+            <div class="form-section-header">
+              <h3 class="form-section-title">가구원</h3>
+              <span class="required-notice">* 가구원 정보를 추가하시기 바랍니다.</span>
+              <button type="button" class="btn btn-outline btn-sm" id="btnHouseholdHelp">도움말 ▲</button>
+            </div>
+
+            <!-- 도움말 (토글) -->
+            <div class="household-help" id="householdHelp" style="display:none;">
+              <ul class="notice-list">
+                <li>가구원 등록 시 다음 기준에 따라 주민등록상 세대원 등을 포함하여 기입합니다.</li>
+                <li>신청인 포함 세대원 모두 등록 (주민등록 기준)</li>
+                <li>*신청인이 가구원이면 그 가구원을 대표로 추가 가능합니다.</li>
+                <li>*신청인과 같은 주소지에 있는 자 포함합니다.</li>
+                <li>*가구원이 없는 경우 신청인 자신만 등록하실 수 있습니다.</li>
+              </ul>
+            </div>
+
+            <!-- 가구원 목록 -->
+            <div id="householdList">
+              <!-- 신청인 본인 행 (기본, 삭제 불가) -->
+              <table class="form-table member-table mt-8" data-member-idx="0">
+                <colgroup>
+                  <col style="width:110px"><col><col style="width:110px"><col>
+                </colgroup>
+                <tbody>
+                  <tr>
+                    <th><label class="lbl-required">대상</label></th>
+                    <td>
+                      <select class="form-select w-120 member-target">
+                        <option value="">선택</option>
+                        <option value="self" selected>신청인</option>
+                        <option value="child">자녀</option>
+                        <option value="parent">부모</option>
+                      </select>
+                    </td>
+                    <th><label>성명</label></th>
+                    <td>
+                      <span class="member-name-display" data-bind="applicantName">---</span>
+                      <span class="member-relation-wrap">
+                        <label class="field-note ml-16">신청인과의 관계</label>
+                        <select class="form-select w-130 member-relation ml-6">
+                          <option value="self">신청인 본인</option>
+                        </select>
+                      </span>
+                    </td>
+                  </tr>
+                  <tr>
+                    <th><label class="lbl-required">주민번호</label></th>
+                    <td colspan="3">
+                      <input type="text" class="form-input w-90 member-rrn1" placeholder="앞 6자리" maxlength="6">
+                      <span class="inp-dash">-</span>
+                      <input type="password" class="form-input w-90 member-rrn2" placeholder="뒤 7자리" maxlength="7">
+                      <button type="button" class="btn btn-outline btn-sm member-rrn-verify">확인</button>
+                      <label class="chk-label ml-16">
+                        <input type="checkbox" class="member-child-check"> 신청인 자녀수소
+                      </label>
+                      <label class="chk-label ml-10">
+                        <input type="checkbox" class="member-addr-same"> 신청인과 주소 동일
+                      </label>
+                    </td>
+                  </tr>
+                  <tr>
+                    <th><label>출생국</label></th>
+                    <td>
+                      <select class="form-select member-nation-birth">
+                        <option value="">선택</option>
+                        <option value="KR" selected>대한민국</option>
+                        <option value="ETC">기타</option>
+                      </select>
+                    </td>
+                    <th><label>국적</label></th>
+                    <td>
+                      <select class="form-select member-nation">
+                        <option value="">선택</option>
+                        <option value="KR" selected>대한민국</option>
+                        <option value="ETC">기타</option>
+                      </select>
+                    </td>
+                  </tr>
+                  <tr>
+                    <th><label class="lbl-required">주소</label></th>
+                    <td colspan="3">
+                      <div class="addr-row">
+                        <input type="text" class="form-input w-100 member-zipcode" placeholder="우편번호" readonly>
+                        <button type="button" class="btn btn-outline btn-sm member-addr-search">주소 검색</button>
+                      </div>
+                      <div class="addr-row mt-4">
+                        <input type="text" class="form-input w-full member-addr1" placeholder="시군구 주소" readonly>
+                        <span class="field-note ml-10 member-addr-detail">---</span>
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div><!-- /householdList -->
+
+            <div class="mt-12">
+              <button type="button" class="btn btn-outline" id="btnAddMember">가구원 추가</button>
+            </div>
+          </div><!-- /가구원 섹션 -->
+
+        </div><!-- /tab006-1 -->
+
+        <!-- 탭2: 서비스선택/대상자확인 (007 참조) -->
+        <div id="tab006-2" class="tab-panel">
+          <div class="svc-confirm-wrap">
+            <div class="svc-confirm-info">
+              <div class="svc-confirm-row">
+                <span class="svc-confirm-label">신청 서비스:</span>
+                <span class="svc-confirm-val">한부모가족지원</span>
+              </div>
+              <div class="svc-confirm-row">
+                <span class="svc-confirm-label">신청인:</span>
+                <span class="svc-confirm-val" data-bind="applicantName">---</span>
+              </div>
+            </div>
+
+            <table class="svc-target-table">
+              <thead>
+                <tr>
+                  <th>신청인 한부모가족지원</th>
+                  <th>대상 서비스 선택</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="svc-applicant-cell">
+                    <div class="svc-applicant-name" data-bind="applicantName">---</div>
+                    <button type="button" class="btn btn-primary btn-sm mt-8" id="btnServiceConfirm">내용 확인</button>
+                  </td>
+                  <td class="svc-check-cell">
+                    <label class="svc-chk-row">
+                      <input type="checkbox" name="svcSelect" value="edu" class="svc-select-chk"> 교육비수급, ---
+                    </label>
+                    <label class="svc-chk-row">
+                      <input type="checkbox" name="svcSelect" value="child_care" class="svc-select-chk"> 아동양육비
+                    </label>
+                    <label class="svc-chk-row">
+                      <input type="checkbox" name="svcSelect" value="extra_care" class="svc-select-chk"> 추가아동양육비
+                    </label>
+                    <label class="svc-chk-row">
+                      <input type="checkbox" name="svcSelect" value="youth" class="svc-select-chk"> 청소년한부모 자립지원
+                    </label>
+                    <label class="svc-chk-row">
+                      <input type="checkbox" name="svcSelect" value="living" class="svc-select-chk"> 생활보조금
+                    </label>
+                    <label class="svc-chk-row">
+                      <input type="checkbox" name="svcSelect" value="school_supply" class="svc-select-chk"> 학용품비
+                    </label>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div><!-- /tab006-2 -->
+
+      </div><!-- /tab-006 -->
+
+      <!-- 하단 버튼 -->
+      <div class="btn-group">
+        <button type="button" class="btn btn-secondary btn-lg" id="btnStep006Prev">이전</button>
+        <button type="button" class="btn btn-save btn-lg" id="btnStep006Save">임시 저장</button>
+        <button type="button" class="btn btn-primary btn-lg" id="btnStep006Next">다음</button>
+      </div>
+
+    </div><!-- /inner -->
+  </section>
+
+  <!-- ===== STEP 007: 서비스선택/대상자확인 (step-006 tab2와 동일 내용, redirect 처리) ===== -->
+  <section id="step-007" class="step-section" style="display:none;">
+    <div class="inner">
+      <p style="padding:40px;text-align:center;color:#888;">step-006 탭2로 통합되었습니다.</p>
+    </div>
+  </section>
+
+  <!-- ===== STEP 008: 개별정보입력 2Step ===== -->
+  <section id="step-008" class="step-section" style="display:none;">
+    <div class="inner">
+
+      <h2 class="page-title">복지서비스신청 개별정보입력</h2>
+      <div class="notice-label">한부모가족지원</div>
+
+      <div id="tab-008">
+        <div class="tab-nav">
+          <button class="tab-btn" data-tab="tab008-1">정보제공동의</button>
+          <button class="tab-btn" data-tab="tab008-2">가구원부가정보</button>
+          <button class="tab-btn" data-tab="tab008-3">계좌정보</button>
+        </div>
+
+        <!-- 탭1: 정보제공동의 -->
+        <div id="tab008-1" class="tab-panel">
+
+          <!-- 상단 안내 -->
+          <div class="consent-intro-box">
+            <p class="consent-intro-title">사회보장급여 신청인으로서 나한 동의사항</p>
+            <ul class="notice-list">
+              <li>이 신청서는 귀하가 급여를 신청하거나 수급권자로 선정되는 경우 사회보장급여의 이용·제공 및 수급권자 발굴에 관한 법률 제42조에 따라 금융·소득·재산정보 등을 조사할 수 있습니다.</li>
+              <li>동의를 거부하실 수 있으나, 이 경우 급여 신청이 어려울 수 있습니다.</li>
+              <li>* ---에 따른 정보 수집·제공 동의의 법적 효력은 귀하의 서명 또는 전자서명 시 발생합니다.</li>
+            </ul>
+          </div>
+
+          <!-- 섹션A: 사회보장급여 동의 -->
+          <div class="consent-block">
+            <div class="consent-block-header">
+              <div class="consent-block-title-wrap">
+                <span class="consent-badge badge-required">필수</span>
+                <h4 class="consent-block-title">사회보장급여 제공 관련 조사·질문에 대한 동의</h4>
+              </div>
+            </div>
+            <div class="consent-block-body">
+              <p class="consent-body-text">
+                1. 동의 내용:<br>
+                사회보장급여의 이용·제공 및 수급권자 발굴에 관한 법률 제40조에 따라 ---
+                고용보험, 건강보험, 국민연금, 자동차보험, 금융정보 등을 조사할 수 있습니다.
+              </p>
+              <p class="consent-body-text mt-8">
+                2. 동의 거부 및 불이익:<br>
+                동의를 거부하실 수 있으나 이 경우 급여 신청이 어려울 수 있습니다.
+              </p>
+            </div>
+            <!-- 동의 서명 테이블 -->
+            <div class="consent-sign-area">
+              <table class="consent-sign-table">
+                <thead>
+                  <tr>
+                    <th>이름</th>
+                    <th>동의 일자</th>
+                    <th>금융정보 동의 및 동의 여부</th>
+                    <th>금융정보동의 확인 여부</th>
+                    <th>본인동의</th>
+                  </tr>
+                </thead>
+                <tbody id="consentSignRows">
+                  <tr>
+                    <td data-bind="applicantName">---</td>
+                    <td class="consent-date-cell" id="consentDateA">---</td>
+                    <td>
+                      <label class="rdo-label"><input type="radio" name="infoConsent0" value="Y"> 동의</label>
+                      <label class="rdo-label ml-10"><input type="radio" name="infoConsent0" value="N"> 동의안함</label>
+                    </td>
+                    <td>
+                      <label class="rdo-label"><input type="radio" name="infoCheck0" value="Y"> 동의</label>
+                      <label class="rdo-label ml-10"><input type="radio" name="infoCheck0" value="N"> 동의안함</label>
+                    </td>
+                    <td>
+                      <button type="button" class="btn btn-outline btn-sm btn-personal-consent" data-member-idx="0">본인동의하기</button>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- 섹션B: 금융정보제공동의 -->
+          <div class="consent-block">
+            <div class="consent-block-header">
+              <div class="consent-block-title-wrap">
+                <span class="consent-badge badge-required">필수</span>
+                <h4 class="consent-block-title">금융정보제공동의</h4>
+              </div>
+            </div>
+
+            <!-- 하위 아코디언: 금융정보 제공 동의서 및 금액 -->
+            <div class="consent-block-body">
+              <div class="accordion-item mb-8">
+                <div class="accordion-header">금융정보 제공 동의서 및 금액</div>
+                <div class="accordion-body">
+                  <p class="consent-body-text">
+                    1. 금융정보 동의 내용:<br>
+                    수급권자 금융 정보 제공 동의에 따라 아래 금융정보를 관계기관에 제공합니다. ---
+                  </p>
+                  <p class="consent-body-text mt-8">
+                    2. 수급자의 금융정보 동의 항목 안내:<br>
+                    이 신청으로 제공되는 금융정보는 금융재산, 금융소득 정보 등입니다. ---
+                  </p>
+                </div>
+              </div>
+
+              <!-- 하위 아코디언: 대상자별 금액 -->
+              <div class="accordion-item mb-8">
+                <div class="accordion-header">금융정보 제공 대상자별 금액</div>
+                <div class="accordion-body">
+                  <p class="consent-body-text">금융정보 제공 대상자별 금액 안내 --- (실제 연동 시 해당 내용 표시)</p>
+                </div>
+              </div>
+
+              <!-- 금융정보 동의 테이블 -->
+              <table class="consent-sign-table">
+                <thead>
+                  <tr>
+                    <th>이름</th>
+                    <th>동의 일자</th>
+                    <th>금융정보 동의 및 동의 여부</th>
+                    <th>본인동의</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td data-bind="applicantName">---</td>
+                    <td class="consent-date-cell" id="consentDateB">---</td>
+                    <td>
+                      <label class="rdo-label"><input type="radio" name="financeConsent0" value="Y"> 동의</label>
+                      <label class="rdo-label ml-10"><input type="radio" name="financeConsent0" value="N"> 동의안함</label>
+                    </td>
+                    <td>
+                      <button type="button" class="btn btn-outline btn-sm btn-personal-consent" data-member-idx="0" data-type="finance">본인동의하기</button>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+
+              <!-- 가구원 금융정보 동의 확인 -->
+              <div class="family-finance-row mt-16">
+                <span class="family-finance-label">가구원별 금융정보동의 확인 여부</span>
+                <div class="family-finance-inner">
+                  <span class="finance-member-name" data-bind="applicantName">---</span>
+                  <span class="finance-date" id="consentDateC">---</span>
+                  <label class="rdo-label ml-16"><input type="radio" name="familyFinance0" value="Y"> 동의</label>
+                  <label class="rdo-label ml-10"><input type="radio" name="familyFinance0" value="N"> 동의안함</label>
+                  <button type="button" class="btn btn-outline btn-sm ml-16 btn-personal-consent" data-type="family">본인동의하기</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div><!-- /tab008-1 -->
+
+        <!-- 탭2: 가구원부가정보(학교정보) -->
+        <div id="tab008-2" class="tab-panel">
+          <div class="school-section">
+            <h3 class="section-sub-title">학교정보</h3>
+            <div class="section-notice-list">
+              <p>* 신청인이어/자녀가 초·중고에 재학중인 경우 작성하시기 바랍니다.</p>
+              <p>* 교육비를 받으려 원하는 경우 신청인과 대상자의 학교정보를 정확히 입력하시기 바랍니다.</p>
+              <p>* 신청인이어 자녀가 있으시면 필수적으로 학교정보를 입력하셔야 하며 또한 기타 입력하시기 바랍니다.</p>
+            </div>
+
+            <table class="form-table mt-16">
+              <colgroup>
+                <col style="width:110px"><col>
+              </colgroup>
+              <tbody>
+                <tr>
+                  <th>서비스</th>
+                  <td>
+                    <span>한부모가족지원</span>
+                    <span class="ml-24">대상자</span>
+                    <span class="ml-10 font-bold" data-bind="applicantName">---</span>
+                  </td>
+                </tr>
+                <tr>
+                  <th><label class="lbl-required">학교명</label></th>
+                  <td>
+                    <select class="form-select w-120" id="schoolLevel">
+                      <option value="">학교구분</option>
+                      <option value="elem">초등학교</option>
+                      <option value="mid">중학교</option>
+                      <option value="high">고등학교</option>
+                      <option value="univ">대학교</option>
+                    </select>
+                    <select class="form-select w-100 ml-6" id="schoolLocale">
+                      <option value="domestic">국내</option>
+                      <option value="overseas">해외</option>
+                    </select>
+                    <input type="text" class="form-input w-160 ml-6" id="schoolName" placeholder="학교명 입력 후 조회" readonly>
+                    <button type="button" class="btn btn-outline btn-sm ml-6" id="btnSchoolSearch">조회</button>
+                  </td>
+                </tr>
+                <tr>
+                  <th><label class="lbl-required">학년</label></th>
+                  <td>
+                    <select class="form-select w-120" id="schoolGrade">
+                      <option value="">선택</option>
+                      <option value="1">1학년</option>
+                      <option value="2">2학년</option>
+                      <option value="3">3학년</option>
+                      <option value="4">4학년</option>
+                      <option value="5">5학년</option>
+                      <option value="6">6학년</option>
+                    </select>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div><!-- /tab008-2 -->
+
+        <!-- 탭3: 계좌정보 -->
+        <div id="tab008-3" class="tab-panel">
+          <div class="account-section">
+            <h3 class="section-sub-title">계좌정보</h3>
+            <table class="form-table mt-16">
+              <colgroup>
+                <col style="width:110px"><col>
+              </colgroup>
+              <tbody>
+                <tr>
+                  <th>서비스</th>
+                  <td>
+                    <span>한부모가족지원</span>
+                    <span class="ml-24">신청인</span>
+                    <span class="ml-10 font-bold" data-bind="applicantName">---</span>
+                  </td>
+                </tr>
+                <tr>
+                  <th><label class="lbl-required">예금주</label></th>
+                  <td>
+                    <select class="form-select w-160" id="accountService">
+                      <option value="SINGLE_PARENT">한부모가족지원</option>
+                    </select>
+                    <span class="ml-10">신청인</span>
+                    <span class="ml-6 font-bold" data-bind="applicantName">---</span>
+                    <input type="hidden" id="accountHolder" data-bind-val="applicantName">
+                  </td>
+                </tr>
+                <tr>
+                  <th><label class="lbl-required">금융기관</label></th>
+                  <td>
+                    <select class="form-select w-160" id="bankCode">
+                      <option value="">선택</option>
+                      <option value="KB">국민은행</option>
+                      <option value="NH">농협은행</option>
+                      <option value="SH">신한은행</option>
+                      <option value="WR">우리은행</option>
+                      <option value="HN">하나은행</option>
+                      <option value="IBK">기업은행</option>
+                      <option value="POST">우체국</option>
+                      <option value="JB">전북은행</option>
+                      <option value="DGB">대구은행</option>
+                    </select>
+                  </td>
+                </tr>
+                <tr>
+                  <th><label class="lbl-required">계좌번호</label></th>
+                  <td>
+                    <input type="text" class="form-input w-200" id="accountNumber" placeholder="계좌번호 입력하세요" maxlength="20">
+                    <button type="button" class="btn btn-outline btn-sm ml-6" id="btnVerifyAccount">계좌 확인</button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div><!-- /tab008-3 -->
+
+      </div><!-- /tab-008 -->
+
+      <!-- 하단 버튼 -->
+      <div class="btn-group">
+        <button type="button" class="btn btn-secondary btn-lg" id="btnStep008Prev">이전</button>
+        <button type="button" class="btn btn-save btn-lg" id="btnStep008Save">임시 저장</button>
+        <button type="button" class="btn btn-primary btn-lg" id="btnStep008Next">다음</button>
+      </div>
+
+    </div><!-- /inner -->
+  </section>
+
+  <!-- ===== STEP 009: 가구원정보(학교) — step-008 탭2로 통합 ===== -->
+  <section id="step-009" class="step-section" style="display:none;">
+    <div class="inner">
+      <p style="padding:40px;text-align:center;color:#888;">step-008 가구원부가정보 탭으로 통합되었습니다.</p>
+    </div>
+  </section>
+
+  <!-- ===== STEP 010: 계좌정보 — step-008 탭3로 통합 ===== -->
+  <section id="step-010" class="step-section" style="display:none;">
+    <div class="inner">
+      <p style="padding:40px;text-align:center;color:#888;">step-008 계좌정보 탭으로 통합되었습니다.</p>
+    </div>
+  </section>
+
+  <!-- ===== STEP 011: 구비서류등록 3Step ===== -->
+  <section id="step-011" class="step-section" style="display:none;">
+    <div class="inner">
+
+      <h2 class="page-title">복지서비스신청 구비서류등록</h2>
+      <div class="notice-label">한부모가족지원</div>
+
+      <div id="tab-011">
+        <div class="tab-nav">
+          <button class="tab-btn" data-tab="tab011-1">소득재산신고</button>
+          <button class="tab-btn" data-tab="tab011-2">구비서류제출정보</button>
+        </div>
+
+        <!-- 탭1: 소득재산신고 -->
+        <div id="tab011-1" class="tab-panel">
+
+          <!-- 상단 안내 -->
+          <div class="notice-box mb-16">
+            <ul class="notice-list">
+              <li>주소 이력이나 금융 정보 등 아래 내용을 확인하시기 바랍니다.</li>
+              <li>소득, 재산 및 금융 정보 등은 공적 자료를 통해 확인됩니다.</li>
+              <li>고의로 허위 신고하실 경우 형사 처벌 등 불이익을 받으실 수 있습니다.</li>
+              <li class="text-danger">소득과 재산(부채 포함)을 있는 그대로 작성하셔야 합니다.</li>
+              <li>필요 구비서류 안내:
+                <ul class="notice-sub-list">
+                  <li>주민등록등본/초본</li>
+                  <li>가족관계증명서</li>
+                  <li>건강보험료 납부 확인서</li>
+                  <li>소득 관련 서류 (근로소득원천징수영수증, 사업소득 등)</li>
+                  <li>재산 관련 서류 (---)</li>
+                  <li>부채 관련 서류 (---)</li>
+                  <li>기타 지자체 요청 서류</li>
+                </ul>
+              </li>
+            </ul>
+          </div>
+
+          <!-- 소득재산 신고 대상자 유의사항 아코디언 -->
+          <div class="accordion-item mb-16">
+            <div class="accordion-header">소득재산 신고 대상자 유의사항</div>
+            <div class="accordion-body">
+              <ul class="notice-list">
+                <li>해당 가구원 및 신청인의 소득·재산 정보를 정확히 입력하시기 바랍니다.</li>
+                <li>소득 또는 재산 금액은 공적 자료와 대조됩니다.</li>
+                <li>의도적인 허위 신고 시 법적 제재를 받을 수 있습니다.</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- 소득재산 신고 대상자 -->
+          <div class="income-section">
+            <div class="income-section-header">
+              <h4 class="income-section-title">소득재산 신고 대상자</h4>
+              <span class="required-notice">* 필수 입력하십니다.</span>
+            </div>
+            <table class="income-table">
+              <thead>
+                <tr>
+                  <th>성명</th>
+                  <th>---멤버십 정보를 활용한 정보 제공 합</th>
+                  <th>부---이용 가능 및 명세를 확인 합(부채 등)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td data-bind="applicantName">---</td>
+                  <td><span class="income-cell-val">--- 합</span>&nbsp;<span class="income-cell-val">--- 원</span></td>
+                  <td><span class="income-cell-val">--- 합</span>&nbsp;<span class="income-cell-val">--- 원</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- 소득재산(세부사항) -->
+          <div class="income-section mt-20">
+            <div class="income-section-header">
+              <h4 class="income-section-title">소득재산(세부사항)</h4>
+            </div>
+            <div class="notice-box notice-box--yellow mb-12">
+              <p>아래의 항목 중 해당하는 항목의 금액을 입력하여 주십시오.</p>
+              <p>조회된 공적 자료 내용과 다를 경우 직접 수정하여 주시기 바랍니다.</p>
+            </div>
+            <div class="income-type-row">
+              <span class="income-type-label">소득 사유 및 재원 선별</span>
+              <label class="rdo-label ml-16"><input type="radio" name="incomeType" value="none"> 해당 없음</label>
+              <label class="rdo-label ml-12"><input type="radio" name="incomeType" value="labor"> 근로/사업소득</label>
+              <label class="rdo-label ml-12"><input type="radio" name="incomeType" value="zero"> 무소득</label>
+            </div>
+          </div>
+
+          <!-- 소득재산 (가구원별 상세) -->
+          <div class="income-section mt-20">
+            <div class="income-section-header">
+              <h4 class="income-section-title">소득재산</h4>
+              <span class="required-notice">* 필수 입력하십니다.</span>
+            </div>
+            <div class="member-income-label">
+              성명 <span class="font-bold ml-6" data-bind="applicantName">---</span>
+            </div>
+            <table class="income-table mt-8">
+              <thead>
+                <tr>
+                  <th>구분</th>
+                  <th>---멤버십 정보를 활용한 정보 제공 합</th>
+                  <th>부---이용 가능 및 명세를 확인 합(부채등)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>근로소득</td>
+                  <td>
+                    <input type="number" class="form-input w-100" id="laborIncome1" placeholder="0"> 원
+                    <span class="field-note ml-6">소득자료 가지 이용 안내</span>
+                  </td>
+                  <td>
+                    <input type="number" class="form-input w-100" id="laborIncome2" placeholder="0"> 원
+                  </td>
+                </tr>
+                <tr>
+                  <td>부동산</td>
+                  <td>
+                    <input type="number" class="form-input w-100" id="realEstate1" placeholder="0"> 원
+                  </td>
+                  <td>
+                    <input type="number" class="form-input w-100" id="realEstate2" placeholder="0"> 원
+                  </td>
+                </tr>
+                <tr>
+                  <td>부채 및 기타 자산</td>
+                  <td>
+                    <input type="number" class="form-input w-100" id="debt1" placeholder="0"> 원
+                    <span class="field-note ml-6">부채·세 및 기타 소득대상 자산 내역</span>
+                  </td>
+                  <td>
+                    <input type="number" class="form-input w-100" id="debt2" placeholder="0"> 원
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+        </div><!-- /tab011-1 -->
+
+        <!-- 탭2: 구비서류제출정보 -->
+        <div id="tab011-2" class="tab-panel">
+
+          <!-- 안내 -->
+          <div class="notice-box mb-16">
+            <ul class="notice-list">
+              <li>첨부파일은 일반파일로 제출하시기 바랍니다.</li>
+              <li>첨부파일은 용량 제한이 있습니다 (파일당 5MB 이하).</li>
+              <li>지원파일 형식: JPG, JPEG, GIF, PNG, PDF (각 5MB 이내)</li>
+              <li>첨부파일 합계 용량 제한 --- MB 이하.</li>
+              <li>정부에서 자료를 제출받는 서류 목록에 있는 서류는 별도로 제출하지 않아도 됩니다.</li>
+              <li>업로드된 파일은 신청 처리 후 관리 부서에서 확인하게 되며 필요 시 추가 안내를 드릴 수 있습니다.</li>
+            </ul>
+          </div>
+
+          <!-- 첨부서류(정부서류) -->
+          <div class="doc-section">
+            <h4 class="section-sub-title">첨부서류</h4>
+            <div class="gov-doc-area">
+              <div class="empty-doc-notice">
+                <p>정부 서류가 없습니다.</p>
+                <p>제출하시기 바랍니다.</p>
+              </div>
+            </div>
+          </div>
+
+        </div><!-- /tab011-2 -->
+
+      </div><!-- /tab-011 -->
+
+      <!-- 하단 버튼 -->
+      <div class="btn-group">
+        <button type="button" class="btn btn-secondary btn-lg" id="btnStep011Prev">이전</button>
+        <button type="button" class="btn btn-save btn-lg" id="btnStep011Save">임시 저장</button>
+        <button type="button" class="btn btn-primary btn-lg" id="btnStep011Submit">제출하기</button>
+      </div>
+
+    </div><!-- /inner -->
+  </section>
+
+  <!-- ===== STEP 012: 구비서류제출정보 — step-011 탭2로 통합 ===== -->
+  <section id="step-012" class="step-section" style="display:none;">
+    <div class="inner">
+      <p style="padding:40px;text-align:center;color:#888;">step-011 구비서류제출정보 탭으로 통합되었습니다.</p>
+    </div>
+  </section>
+
+  <!-- ===== STEP complete: 신청완료 ===== -->
+  <section id="step-complete" class="step-section" style="display:none;">
+    <div class="inner">
+
+      <h2 class="page-title">복지서비스신청 신청완료</h2>
+
+      <div class="complete-box">
+        <div class="complete-icon">
+          <span class="icon-check">✓</span>
+        </div>
+        <h3 class="complete-title">신청이 완료되었습니다.</h3>
+
+        <div class="complete-info-table">
+          <table>
+            <tr>
+              <th>접수번호</th>
+              <td id="receiptNumber">---</td>
+            </tr>
+            <tr>
+              <th>신청일시</th>
+              <td id="receiptDate">---</td>
+            </tr>
+            <tr>
+              <th>서비스명</th>
+              <td>한부모가족지원</td>
+            </tr>
+            <tr>
+              <th>신청인</th>
+              <td data-bind="applicantName">---</td>
+            </tr>
+          </table>
+        </div>
+
+        <div class="process-guide">
+          <h4 class="process-guide-title">처리 절차 안내</h4>
+          <ol class="process-steps">
+            <li class="done">접수 완료</li>
+            <li class="waiting">담당자 검토<br><small>(약 7~14일 소요)</small></li>
+            <li class="waiting">결정 통보</li>
+          </ol>
+        </div>
+
+        <div class="confirm-guide">
+          <h4 class="confirm-guide-title">결과 확인 방법</h4>
+          <ul class="confirm-guide-list">
+            <li>복지로 홈페이지 &gt; 서비스 신청 &gt; 나의 신청 현황</li>
+            <li>문의: 보건복지콜센터 (국번없이 129)</li>
+          </ul>
+        </div>
+
+        <div class="btn-group mt-24">
+          <button type="button" class="btn btn-secondary btn-lg" id="btnGoHome">처음으로</button>
+          <button type="button" class="btn btn-primary btn-lg" id="btnMyApp">나의 신청 확인</button>
+        </div>
+      </div>
+
+    </div><!-- /inner -->
+  </section>
+
+</main>
+
+<!-- ===== 푸터 ===== -->
+<footer id="site-footer">
+  <!-- 만족도 설문 -->
+  <div class="footer-survey">
+    <div class="inner">
+      <p class="survey-question">현재 페이지의 메뉴가 명확하게 구성되어 있습니까?</p>
+      <div class="survey-scale">
+        <span class="scale-label">매우 불만족</span>
+        <label><input type="radio" name="survey" value="1"> 1</label>
+        <label><input type="radio" name="survey" value="2"> 2</label>
+        <label><input type="radio" name="survey" value="3"> 3</label>
+        <label><input type="radio" name="survey" value="4"> 4</label>
+        <label><input type="radio" name="survey" value="5"> 5</label>
+        <label><input type="radio" name="survey" value="6"> 6</label>
+        <label><input type="radio" name="survey" value="7"> 7</label>
+        <span class="scale-label">매우 만족</span>
+        <button type="button" class="btn-survey-submit">의견보내기</button>
+      </div>
+    </div>
+  </div>
+  <!-- 기관 정보 -->
+  <div class="footer-info">
+    <div class="inner">
+      <p class="footer-org">보건복지부 | 사회보장정보원</p>
+      <p class="footer-addr">세종특별자치시 도움5로 20 | 대표전화 129</p>
+      <ul class="footer-links">
+        <li><a href="#">개인정보처리방침</a></li>
+        <li><a href="#">저작권정책</a></li>
+        <li><a href="#">이메일무단수집거부</a></li>
+        <li><a href="#">관련사이트</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<!-- ===== 모달 오버레이 ===== -->
+<div id="modal-overlay" class="modal-overlay" style="display:none;">
+  <div id="modal-box" class="modal-box">
+    <div class="modal-header">
+      <h3 id="modal-title" class="modal-title"></h3>
+      <button type="button" id="modal-close" class="modal-close" aria-label="닫기">×</button>
+    </div>
+    <div id="modal-body" class="modal-body"></div>
+    <div id="modal-footer" class="modal-footer"></div>
+  </div>
+</div>
+
+<!-- ===== 로딩 오버레이 ===== -->
+<div id="loading-overlay" class="loading-overlay" style="display:none;">
+  <div class="spinner"></div>
+  <p class="loading-text">처리 중입니다...</p>
+</div>
+
+<!-- ===== JS ===== -->
+<script src="assets/js/app.js"></script>
+<script src="assets/js/components.js"></script>
+<script src="assets/js/steps/step01.js"></script>
+<script src="assets/js/steps/step02_03.js"></script>
+<script src="assets/js/steps/step04.js"></script>
+<script src="assets/js/steps/step05.js"></script>
+<script src="assets/js/steps/step06_07.js"></script>
+<script src="assets/js/steps/step08_09_10.js"></script>
+<script src="assets/js/steps/step11_12.js"></script>
+<script src="assets/js/steps/xmlExport.js"></script>
+<script src="assets/js/steps/step_complete.js"></script>
+</body>
+</html>

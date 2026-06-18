@@ -1,0 +1,14 @@
+{
+  "name": "minwon24-bokjiro",
+  "version": "1.0.0",
+  "description": "복지로 한부모가족지원 신청화면 SPA 재현",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "devDependencies": {
+    "live-server": "^1.2.2"
+  },
+  "dependencies": {
+    "express": "^5.2.1"
+  }
+}

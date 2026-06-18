@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "shrimp-task-manager": {
+      "command": "npx",
+      "args": ["-y", "mcp-shrimp-task-manager@latest"],
+      "env": {
+        "DATA_DIR": "D:\\my-workspace\\minwon24\\.shrimp",
+        "TEMPLATES_USE": "en"
+      }
+    }
+  }
+}
